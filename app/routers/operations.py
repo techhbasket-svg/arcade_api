@@ -13,18 +13,18 @@ router = APIRouter(
 def punch_card(
     data: schemas.PunchRequest, 
     db: Session = Depends(database.get_db),
-    current_user: models.User = Depends(get_current_user)
+    #current_user: models.User = Depends(get_current_user)
 ):
     # 1. Find the card (must be in the same arcade as the manager/machine)
     card = db.query(models.Card).filter(
         models.Card.card_id == data.card_id,
-        models.Card.arcade_id == current_user.arcade_id
+       # models.Card.arcade_id == current_user.arcade_id
     ).first()
 
     # 2. Find the machine
     machine = db.query(models.Machine).filter(
         models.Machine.id == data.machine_id,
-        models.Machine.arcade_id == current_user.arcade_id
+        #models.Machine.arcade_id == current_user.arcade_id
     ).first()
 
     if not card:
